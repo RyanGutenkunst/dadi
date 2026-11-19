@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dadi"
 version= "2.4.5"
-license = "0BSD"
+license = "BSD-3-Clause"
 
 description = "Fit population genetic models of demography and selection using diffusion approximations to the allele frequency spectrum"
 readme = "README.md"
