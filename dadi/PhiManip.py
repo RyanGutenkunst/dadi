@@ -1073,21 +1073,24 @@ def filter_pops(phi, xx, tokeep):
 
 def phi_1D_X(xx, nu=1.0, theta0=1.0, gamma=0, h=0.5, beta=1, alpha=1):
     """
-    Compute a one-dimensional phi for a constant-sized population with genic selection.
+    Compute an equilibrium one-dimensional phi for an X chromosome in a
+    constant-sized population, with selection and dominance.
 
     Args:
         xx (array): One-dimensional grid of frequencies upon which phi is defined.
-        nu (float): Size of this population, relative to the reference population size Nref.
-        theta0 (float): Scaled mutation rate, equal to 4*Nref * u, where u is the mutation 
-            event rate per generation for the simulated locus and Nref is the reference 
-            population size.
+        nu (float): Size of this population, Nf + Nm, relative to the reference
+            population size Nref.
+        theta0 (float): Scaled mutation rate, equal to 4*Nref * u_A, where u_A =
+            (u_f + u_m)/2 is the sex-averaged (autosomal-equivalent) mutation
+            event rate per generation for the simulated locus. The X-specific
+            rate (2*u_f + u_m)/3 is computed internally from alpha.
         gamma (float): Scaled selection coefficient, equal to 2*Nref * s, where s is the
             selective advantage.
-        h (float): Dominance coefficient. If A is the selected allele, the aa has fitness 1,
+        h (float): Dominance coefficient. If A is the selected allele, female aa has fitness 1,
             aA has fitness 1+2sh, and AA has fitness 1+2s. Male carriers have fitness 1+2s.
             h = 0.5 corresponds to genic selection.
-        beta (float): Scaling factor for selection.
-        alpha (float): Additional scaling factor for selection.
+        beta (float): Breeding ratio, beta = Nf/Nm.
+        alpha (float): Male to female mutation rate ratio, alpha = u_m/u_f.
 
     Returns:
         phi (array): A new phi array.
@@ -1121,7 +1124,15 @@ def phi_1D_X(xx, nu=1.0, theta0=1.0, gamma=0, h=0.5, beta=1, alpha=1):
     if xx[-1] == 1:
         # I used Mathematica to check that this was the proper limit.
         phi[-1] = 1./int0
-    return phi * nu*theta0 * 1./Kv * 2 * (2+alpha)/(3*(1+alpha))
+    # Ratio of the per-copy X mutation rate, (2*u_f + u_m)/3, to the
+    # sex-averaged rate u_A = (u_f + u_m)/2 that theta0 is defined by. It is
+    # independent of beta: equilibrium phi depends on the X's effective size
+    # (Nref*nu/Kv) and per-copy mutation rate, not on the number of X copies.
+    # See, e.g., Musharoff et al. (2019). Veeramah et al. (2014) used a
+    # beta-dependent factor that agrees with this one only when beta = 1.
+    # Must match _inject_mutations_1D_X in Integration.py.
+    mut_factor = 2 * (2+alpha)/(3*(1+alpha))
+    return phi * nu*theta0 * 1./Kv * mut_factor
 
 def reorder_pops(phi, neworder):
     """

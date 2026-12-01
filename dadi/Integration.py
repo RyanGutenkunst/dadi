@@ -1245,9 +1245,14 @@ def _Vfunc_X(x, nu, beta):
     return 1./nu * x*(1-x) * (2*beta+4.)*(beta+1.)/(9.*beta)
 def _Mfunc1D_X(x, gamma, h, beta):
     return gamma * 4./3. * (0.5+h+x*(1-2*h)) * x*(1-x)
-def _inject_mutations_1D_X(phi, dt, xx, theta0, beta, alpha):
+def _inject_mutations_1D_X(phi, dt, xx, theta0, alpha):
     """
     Inject novel mutations for a timestep.
+
+    theta0 is defined using the sex-averaged mutation rate u_A = (u_f+u_m)/2,
+    so it is rescaled here to the per-copy X rate (2*u_f + u_m)/3. The breeding
+    ratio beta does not enter; see the comment in PhiManip.phi_1D_X, which
+    must use the same factor.
     """
     factor = 2 * (2+alpha)/(3*(1+alpha))
     phi[1] += dt/xx[1] * theta0/2. * factor * 2./(xx[2] - xx[0])
@@ -1256,22 +1261,25 @@ def _inject_mutations_1D_X(phi, dt, xx, theta0, beta, alpha):
 def one_pop_X(phi, xx, T, nu=1, gamma=0, h=0.5, beta=1, alpha=1, theta0=1.0, 
               initial_t=0, frozen=False):
     """
-    Integrate a 1-dimensional phi foward.
+    Integrate a 1-dimensional X chromosome phi forward.
 
-    nu, gamma, and theta0 may be functions of time.
+    All parameters must currently be constant; passing a function of time
+    raises NotImplementedError.
 
     Args:
         phi (array-like): Initial 1-dimensional phi
         xx (array-like): Grid upon (0,1) overwhich phi is defined.
         T (float): Time at which to halt integration
-        nu (float): Population size
+        nu (float): Population size, Nf + Nm, relative to Nref
         gamma (float): Scaled selection coefficient on *all* segregating alleles
-        h (float): Dominance coefficient. h = 0.5 corresponds to genic selection. 
+        h (float): Dominance coefficient. h = 0.5 corresponds to genic selection.
                    Heterozygous females have fitness 1+2sh and homozygous females have
                    fitness 1+2s. Male carriers have fitness 1+2s.
-        theta0 (float): Propotional to ancestral size. Typically constant.
+        theta0 (float): Scaled mutation rate, 4*Nref*u_A, where u_A = (u_f + u_m)/2
+                is the sex-averaged (autosomal-equivalent) mutation rate. The
+                X-specific rate is computed internally from alpha.
         beta (float): Breeding ratio, beta=Nf/Nm.
-        alpha (float): Male to female mutation rate ratio, beta = mu_m / mu_f.
+        alpha (float): Male to female mutation rate ratio, alpha = mu_m / mu_f.
         initial_t (float): Time at which to start integration. (Note that this only matters
                 if one of the demographic parameters is a function of time.)
         frozen (bool): If True, population is 'frozen' so that it does not change.
@@ -1345,7 +1353,7 @@ def _one_pop_const_params_X(phi, xx, T, nu=1, gamma=0, h=0.5, beta=1, alpha=1,
     while current_t < T:    
         this_dt = min(dt, T - current_t)
 
-        _inject_mutations_1D_X(phi, this_dt, xx, theta0, beta, alpha)
+        _inject_mutations_1D_X(phi, this_dt, xx, theta0, alpha)
         r = phi/this_dt
         phi = tridiag.tridiag(a, b+1./this_dt, c, r)
         current_t += this_dt
