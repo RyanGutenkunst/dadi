@@ -53,7 +53,7 @@ def domain(x):
 ### transition matrices
 
 def transition1(x, dx, U01, sig1, sig2):
-    """
+    r"""
     Implicit transition matrix for the ADI components of the discretization of the diffusion
     Time scaled by 2N, with variance and mean terms x(1-x) and \sigma*x(1-x), resp.
     Store the tridiagonal elements of the matrices, which need to be adjusted by I + dt*P, where I is the identity matrix
@@ -128,7 +128,7 @@ def transition1(x, dx, U01, sig1, sig2):
     return PV,PM
 
 def transition2(x, dx, U01, sig1, sig2):
-    """
+    r"""
     Implicit transition matrix for the ADI components of the discretization of the diffusion
     Time scaled by 2N, with variance and mean terms x(1-x) and \sigma*x(1-x), resp.
     Store the tridiagonal elements of the matrices, which need to be adjusted by I + dt*P, where I is the identity matrix

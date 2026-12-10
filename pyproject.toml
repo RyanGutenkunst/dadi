@@ -1,16 +1,16 @@
 [build-system]
-requires = ["wheel", "numpy", "Cython", "bdist_mpkg", "setuptools-scm"]
+# setuptools>=77 is needed for the SPDX license string below (PEP 639).
+requires = ["setuptools>=77", "setuptools-scm", "numpy", "Cython"]
 build-backend = "setuptools.build_meta"
-#build-backend = "hatchling.build"
 
 [project]
 name = "dadi"
-version= "2.4.5"
+version= "2.5.0"
 license = "BSD-3-Clause"
 
 description = "Fit population genetic models of demography and selection using diffusion approximations to the allele frequency spectrum"
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.10"
 keywords = []
 authors = [
     { name = "Ryan Gutenkunst", email = "rgutenk@arizona.edu" },
@@ -21,6 +21,11 @@ classifiers = [
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 dependencies = [

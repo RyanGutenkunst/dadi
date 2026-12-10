@@ -1,7 +1,8 @@
 include MANIFEST.in
 include LICENSE.txt
 recursive-include dadi *.pyf *.pyx
-recursive-include doc manual.pdf *.tex *.bib
 recursive-include examples *
 recursive-include tests *
-global-exclude *.msout *.swp *.pyc seedms *.png *.bpkl *.npz *.so *.pyd
+global-exclude *.msout *.swp *.pyc seedms *.png *.bpkl *.npz *.so *.pyd .DS_Store
+# Test data needed by tests/test_fs_from_data.py (other .bpkl files are large example caches).
+recursive-include tests/test_data *.bpkl

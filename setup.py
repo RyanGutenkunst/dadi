@@ -25,7 +25,12 @@ two_locus_modules = ['projection_genotypes', 'surface_interaction', 'transition1
 extensions.extend([Extension(name='dadi.Triallele.{0}'.format(_), sources=['dadi/Triallele/{0}.pyx'.format(_)]) for _ in tri_modules])
 extensions.extend([Extension(name='dadi.TwoLocus.{0}'.format(_), sources=['dadi/TwoLocus/{0}.pyx'.format(_)]) for _ in two_locus_modules])
 
-setup(ext_modules=cythonize(extensions),
+# build_dir="build": write the Cython-generated .c files under build/ instead
+# of next to the .pyx sources, so they are never committed or shipped in the
+# sdist. Cython copies the "cdef extern from" headers/C files it needs there.
+# force=True: always regenerate the .c files, so they match the numpy (and
+# Cython) used for this build rather than a stale copy from an earlier build.
+setup(ext_modules=cythonize(extensions, force=True, build_dir="build"),
       include_dirs=[numpy.get_include()],
       package_data = {'dadi.cuda':['kernels.cu'],
                       'dadi.Polyploidy.cuda':['kernels_poly.cu']})

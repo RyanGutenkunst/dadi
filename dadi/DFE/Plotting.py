@@ -8,9 +8,9 @@ except AttributeError:
     pass
 
 def plot_biv_dfe(gammax, gammay, sel_dist, params, logweight=True, ax=None,
-                 xlabel='$\gamma_1$', ylabel='$\gamma_2$', cmap='gray_r',
+                 xlabel=r'$\gamma_1$', ylabel=r'$\gamma_2$', cmap='gray_r',
                  colorbar=True, vmin=0, clip_on=True):
-    """
+    r"""
     Plot a bivariate DFE (for negative gammas).
 
     Parameters:
@@ -85,10 +85,10 @@ def plot_biv_dfe(gammax, gammay, sel_dist, params, logweight=True, ax=None,
     return ax
 
 def plot_biv_point_pos_dfe(gammax, gammay, sel_dist, params, rho=0,
-                           logweight=True, xlabel='$\gamma_1$',
-                           ylabel='$\gamma_2$', cmap='gray_r', fignum=None,
+                           logweight=True, xlabel=r'$\gamma_1$',
+                           ylabel=r'$\gamma_2$', cmap='gray_r', fignum=None,
                            colorbar=True, vmin=0):
-    """
+    r"""
     Plot a bivariate DFE (for negative gammas) with a positive point mass.
 
     Parameters:
