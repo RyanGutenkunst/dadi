@@ -16,15 +16,9 @@ dadi.egg-info
 examples/YRI_CEU/seedms
 examples/YRI_CEU/test.msout
 !examples/fs_from_data/example.vcf.gz
-dadi/Triallele/*.c
-dadi/TwoLocus/*.c
 .vscode*
 *.pyd
 *~
 tests/test.fs
-dadi/integration_c.c
-dadi/tridiag_cython.c
-dadi/DFE/PDFs_cython.c
-dadi/Polyploidy/PolyIntegration.c
 test.fs
 doc/user-guide/example.yaml
