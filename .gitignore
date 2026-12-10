@@ -22,3 +22,4 @@ examples/YRI_CEU/test.msout
 tests/test.fs
 test.fs
 doc/user-guide/example.yaml
+.DS_Store
