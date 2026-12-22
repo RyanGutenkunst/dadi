@@ -212,7 +212,7 @@ fig.savefig('results/'+dataset+'_demo_plot.png')
 ```python
 # Load bootstraped frequency spectrum (if they haven't been made, there is an example in the "Creating a frequency spectrum" section)
 import glob
-boots_fids = glob.glob('data/fs/bootstraps_non/'+dataset+'.nonsynonymous.snps.unfold.boot_*.fs')
+boots_fids = glob.glob('data/fs/bootstraps_syn/'+dataset+'.synonymous.snps.unfold.boot_*.fs')
 boots_syn = [dadi.Spectrum.from_file(fid) for fid in boots_fids]
 
 # Godambe uncertainties

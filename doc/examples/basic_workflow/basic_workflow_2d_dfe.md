@@ -385,8 +385,14 @@ dfe_func = dadi.Numerics.make_anc_state_misid_func(dfe_func)
 # Load bootstraped frequency spectrum
 # (if they haven't been made, there is an example in the "Creating a frequency spectrum"
 # section from the demographics example)
-import glob
-boots_non_fids = glob.glob('data/fs/bootstraps_non/'+dataset+'.nonsynonymous.snps.unfold.boot_*.fs')
+import glob, re
+# glob does not return files in a fixed order, so sort them by bootstrap number.
+# This matches each nonsynonymous bootstrap with the synonymous bootstrap
+# made from the same chunks of the genome.
+def boot_number(fid):
+    return int(re.search(r'boot_(\d+)\.fs$', fid).group(1))
+
+boots_non_fids = sorted(glob.glob('data/fs/bootstraps_non/'+dataset+'.nonsynonymous.snps.unfold.boot_*.fs'), key=boot_number)
 boots_non = [dadi.Spectrum.from_file(fid) for fid in boots_non_fids]
 # The DFE analysis requires the theta estimation from the demographic analysis.
 # Because bootstraped genomes can change the theta estimate from the demographic analysis,
@@ -394,7 +400,7 @@ boots_non = [dadi.Spectrum.from_file(fid) for fid in boots_non_fids]
 # amount of data in the bootstraps compared to the real data.
 # You will want to make the bootstraps using and setting a shared seed with
 # the sysnonymous bootstrap.
-boots_syn_fids = glob.glob('data/fs/bootstraps_syn/'+dataset+'.synonymous.snps.unfold.boot_*.fs')
+boots_syn_fids = sorted(glob.glob('data/fs/bootstraps_syn/'+dataset+'.synonymous.snps.unfold.boot_*.fs'), key=boot_number)
 boots_syn = [dadi.Spectrum.from_file(fid) for fid in boots_syn_fids]
 
 # Generate a list of the data size ratio between the
@@ -444,8 +450,14 @@ dfe_func = dadi.Numerics.make_anc_state_misid_func(dfe_func)
 # Load bootstraped frequency spectrum
 # (if they haven't been made, there is an example in the "Creating a frequency spectrum"
 # section from the demographics example)
-import glob
-boots_non_fids = glob.glob('data/fs/bootstraps_non/'+dataset+'.nonsynonymous.snps.unfold.boot_*.fs')
+import glob, re
+# glob does not return files in a fixed order, so sort them by bootstrap number.
+# This matches each nonsynonymous bootstrap with the synonymous bootstrap
+# made from the same chunks of the genome.
+def boot_number(fid):
+    return int(re.search(r'boot_(\d+)\.fs$', fid).group(1))
+
+boots_non_fids = sorted(glob.glob('data/fs/bootstraps_non/'+dataset+'.nonsynonymous.snps.unfold.boot_*.fs'), key=boot_number)
 boots_non = [dadi.Spectrum.from_file(fid) for fid in boots_non_fids]
 # The DFE analysis requires the theta estimation from the demographic analysis.
 # Because bootstraped genomes can change the theta estimate from the demographic analysis,
@@ -453,7 +465,7 @@ boots_non = [dadi.Spectrum.from_file(fid) for fid in boots_non_fids]
 # amount of data in the bootstraps compared to the real data.
 # You will want to make the bootstraps using and setting a shared seed with
 # the sysnonymous bootstrap.
-boots_syn_fids = glob.glob('data/fs/bootstraps_syn/'+dataset+'.synonymous.snps.unfold.boot_*.fs')
+boots_syn_fids = sorted(glob.glob('data/fs/bootstraps_syn/'+dataset+'.synonymous.snps.unfold.boot_*.fs'), key=boot_number)
 boots_syn = [dadi.Spectrum.from_file(fid) for fid in boots_syn_fids]
 
 # Generate a list of the data size ratio between the

@@ -3,6 +3,7 @@ import dadi.DFE as DFE
 import pickle
 import random
 import glob
+import re
 
 # Example code for how you can generate bootstraps for synonymous and nonsynonymous fs.
 # We don't have the data dictionaries in the dadi repository due to size.
@@ -172,12 +173,18 @@ sele_dist1d = DFE.PDFs.gamma
 # Load the SFS you fit the DFE to
 fs_non = dadi.Spectrum.from_file('data/fs/'+dataset+'.nonsynonymous.snps.unfold.fs')
 
+# glob does not return files in a fixed order, so sort them by bootstrap number.
+# This matches each nonsynonymous bootstrap with the synonymous bootstrap
+# made from the same chunks of the genome.
+def boot_number(fid):
+    return int(re.search(r'boot_(\d+)\.fs$', fid).group(1))
+
 # Load nonsynonymous bootstraps
-boots_non_fids = glob.glob('data/fs/bootstraps_non/'+dataset+'.nonsynonymous.snps.unfold.boot_*.fs')
+boots_non_fids = sorted(glob.glob('data/fs/bootstraps_non/'+dataset+'.nonsynonymous.snps.unfold.boot_*.fs'), key=boot_number)
 boots_non = [dadi.Spectrum.from_file(fid) for fid in boots_non_fids]
 
 # Load synonymous bootstraps
-boots_syn_fids = glob.glob('data/fs/bootstraps_syn/'+dataset+'.synonymous.snps.unfold.boot_*.fs')
+boots_syn_fids = sorted(glob.glob('data/fs/bootstraps_syn/'+dataset+'.synonymous.snps.unfold.boot_*.fs'), key=boot_number)
 boots_syn = [dadi.Spectrum.from_file(fid) for fid in boots_syn_fids]
 
 # The DFE analysis requires the theta estimation from the demographic analysis.
